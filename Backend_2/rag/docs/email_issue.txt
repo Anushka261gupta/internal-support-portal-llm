@@ -1,0 +1,8 @@
+Problem:
+Email not syncing on mobile.
+
+Root Cause:
+Incorrect mail server configuration.
+
+Solution:
+Remove and re-add email account with correct settings.

@@ -1,0 +1,8 @@
+Problem:
+Application crashes on startup.
+
+Root Cause:
+Corrupted installation or missing dependencies.
+
+Solution:
+Reinstall application and update required libraries.

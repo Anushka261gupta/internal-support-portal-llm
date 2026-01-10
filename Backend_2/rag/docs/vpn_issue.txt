@@ -1,0 +1,8 @@
+Problem:
+VPN not connecting after system update.
+
+Root Cause:
+Outdated VPN client configuration.
+
+Solution:
+Reinstall VPN profile, restart system, and check network settings.

@@ -1,77 +1,91 @@
-# Internal Support Portal (LLM-powered)
-This project is an internal IT support portal designed to automatically resolve repetitive issues using a Retrieval-Augmented Generation (RAG) pipeline, while forwarding new or uncommon issues to human support.
+# Internal IT Support Portal (LLM + RAG)
 
-The goal was to build something practical and realistic, not just a demo — with real failure handling, model fallback, and admin workflows.
+This project is an internal IT support portal designed to automatically resolve repetitive issues using a **Retrieval-Augmented Generation (RAG)** pipeline, while forwarding new or uncommon issues to human support.
 
-Problem Statement
+The goal was to build something **practical and realistic**, not just a demo — with real failure handling, model fallback, and proper admin workflows.
+
+---
+
+## Problem Statement
 
 In organizations, support teams receive a large number of repetitive tickets such as:
 
-VPN not connecting
+- VPN not connecting  
+- Email access issues  
+- Software installation problems  
 
-Email access issues
+Manually handling these tickets wastes time and delays resolution for genuinely new or complex problems.
 
-Software installation problems
+---
 
-Manually handling these wastes time and delays resolution for genuinely new problems.
+## Solution Overview
 
-Solution Overview
+The system works in **three stages**:
 
-The system works in three stages:
+### 1. Ticket Classification
+A trained ML classifier determines whether an incoming issue is **repetitive** or **new**.
 
-Ticket Classification
-A trained ML classifier detects whether an issue is repetitive or new.
+---
 
-Auto-resolution using RAG (for repetitive issues)
+### 2. Auto-Resolution using RAG (for repetitive issues)
 
-Similar past tickets are retrieved using FAISS
+- Similar past tickets are retrieved using **FAISS**
+- A **local LLM** generates a response using only the retrieved context
+- The user receives an instant, automated resolution
 
-A local LLM generates a response using only retrieved context
+---
 
-The user receives an instant resolution
+### 3. Human Escalation (for non-repetitive issues)
 
-Human escalation (for non-repetitive issues)
+- The ticket is saved
+- Admin can view the ticket in the dashboard
+- Admin can manually reply and resolve the issue
 
-Ticket is saved
+---
 
-Admin can view and reply via the dashboard
+## Key Features
 
-Key Features
+- User support portal with clean and simple UI  
+- Admin dashboard to view, monitor, and resolve tickets  
+- RAG pipeline using **FAISS + embeddings**  
+- **LLM-agnostic architecture** (cloud or local models)  
+- Automatic fallback when cloud LLMs fail  
+- Fully local inference using **Ollama (LLaMA 3)**  
 
-User support portal with clean UI
+---
 
-Admin dashboard to view and resolve tickets
+## Tech Stack
 
-RAG pipeline using FAISS + embeddings
+### Frontend
+- React  
+- Tailwind CSS  
+- React Router  
 
-LLM-agnostic architecture
+### Backend
+- FastAPI  
+- Python  
 
-Automatic fallback when cloud LLMs fail
+### ML / GenAI
+- Scikit-learn (ticket classification)  
+- FAISS (vector search)  
+- HuggingFace embeddings  
+- Ollama (LLaMA 3 – local LLM)  
 
-Fully local inference using Ollama (LLaMA 3)
+---
 
-Tech Stack
+## Design Philosophy
 
-Frontend
+The system is intentionally designed to behave like a **real production system**:
 
-React
+- AI failures do not break the ticket flow  
+- LLMs are treated as replaceable components  
+- Human support always remains a safe fallback  
 
-Tailwind CSS
+---
 
-React Router
+## Future Improvements
 
-Backend
-
-FastAPI
-
-Python
-
-ML / GenAI
-
-Scikit-learn (ticket classification)
-
-FAISS (vector search)
-
-HuggingFace embeddings
-
-Ollama (LLaMA 3 – local LLM)
+- Authentication for admin access  
+- Ticket status tracking for users  
+- Analytics on repetitive vs new issues  
+- Multi-LLM routing and confidence-based escalation  
